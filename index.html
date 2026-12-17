@@ -11,26 +11,31 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --christmas-red: #b71c1c;
-      --christmas-green: #165b33;
-      --christmas-gold: #d4a843;
+ :root {
+      --green: #092d24;
+      --green-light: #124b39;
+      --red: #c8323e;
+      --gold: #f5cc75;
       --cream: #fffaf0;
     }
 
     * { box-sizing: border-box; }
 
-    body {
+   body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(
-        135deg,
-        #8b0000,
-        #c62828,
-        #5c1010
-      );
-      font-family: Arial, sans-serif;
-    }
+      font-family: "DM Sans", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, #246044 0%, transparent 48%),
+        linear-gradient(145deg, #061d19, #0b382b 55%, #061e1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 16px;
+      overflow-x: hidden;
+      position: relative;
+   }
     .company-logo {
       margin-top: 20px;
       display: flex;
@@ -116,8 +121,7 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: #fffaf0;
-      border: 1px solid rgba(245,204,117,.42);
+      background: linear-gradient(155deg, rgba(19,69,51,.97), rgba(7,39,32,.98));     
       border-radius: 27px;
       padding: 37px 34px 30px;
       text-align: center;
