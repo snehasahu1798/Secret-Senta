@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Santa 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #092d24;
+      --green-light: #124b39;
+      --red: #c8323e;
+      --gold: #f5cc75;
+      --cream: #fffaf0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, #246044 0%, transparent 48%),
+        linear-gradient(145deg, #061d19, #0b382b 55%, #061e1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background: #d52e40;
+      top: -180px;
+      left: -120px;
+    }
+
+    body::after {
+      background: #e5b64f;
+      bottom: -200px;
+      right: -100px;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      z-index: 2;
+      animation: pageEnter .9s ease both;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-decoration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 25px;
+    }
+
+    .top-decoration span {
+      animation: twinkle 2s ease-in-out infinite alternate;
+    }
+
+    .top-decoration span:nth-child(2) { animation-delay: .5s; }
+    .top-decoration span:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes twinkle {
+      from { opacity: .45; transform: scale(.85); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(19,69,51,.97), rgba(7,39,32,.98));
+      border: 1px solid rgba(245,204,117,.42);
+      border-radius: 27px;
+      padding: 37px 34px 30px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(245,204,117,.15);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .card-content { position: relative; z-index: 1; }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .santa {
+      font-size: 67px;
+      line-height: 1.2;
+      display: inline-block;
+      filter: drop-shadow(0 8px 15px rgba(0,0,0,.25));
+      animation: santaFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes santaFloat {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    h1 {
+      font-family: "Mountains of Christmas", Georgia, serif;
+      font-size: clamp(43px,9vw,57px);
+      line-height: 1.05;
+      color: var(--gold);
+      margin: 12px 0 8px;
+      text-shadow: 0 3px 18px rgba(245,204,117,.15);
+    }
+
+    .subtitle {
+      color: #d6e6d9;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 75px;
+      height: 2px;
+      margin: 25px auto;
+      background: linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+
+    .form { text-align: left; }
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #f4d995;
+      margin: 0 0 9px 3px;
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 17px;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      height: 54px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 13px;
+      outline: none;
+      background: rgba(255,255,255,.09);
+      color: white;
+      padding: 0 15px 0 47px;
+      font: inherit;
+      font-size: 14px;
+      transition: border .25s, background .25s, box-shadow .25s, transform .25s;
+    }
+
+    input::placeholder { color: #a9c1b3; }
+
+    input:hover {
+      background: rgba(255,255,255,.13);
+      border-color: rgba(245,204,117,.55);
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,.13);
+      box-shadow: 0 0 0 4px rgba(245,204,117,.12);
+      transform: translateY(-1px);
+    }
+
+    .reveal-btn {
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 13px;
+      margin-top: 7px;
+      cursor: pointer;
+      color: #351d0d;
+      background: linear-gradient(135deg,#ffe6a3,#e9b94f);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+      transition: transform .25s, box-shadow .25s, filter .25s;
+    }
+
+    .reveal-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+      filter: brightness(1.08);
+      box-shadow: 0 13px 30px rgba(0,0,0,.3);
+    }
+
+    .reveal-btn:active:not(:disabled) {
+      transform: translateY(-1px) scale(.99);
+    }
+
+    .reveal-btn:disabled { cursor: wait; opacity: .75; }
+
+    .button-icon {
+      display: inline-block;
+      margin-right: 7px;
+      transition: transform .3s;
+    }
+
+    .reveal-btn:hover .button-icon {
+      transform: rotate(-15deg) scale(1.2);
+    }
+
+    .loading {
+      display: none;
+      margin: 17px auto 0;
+      color: #f7d994;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255,255,255,.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 7px;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer {
+      margin-top: 25px;
+      color: #b8cdbf;
+      font-size: 11px;
+      letter-spacing: .5px;
+      line-height: 1.7;
+    }
+
+    .footer .heart { color: #ed7c82; }
+
+    .gift-decoration {
+      position: fixed;
+      z-index: 1;
+      font-size: 55px;
+      opacity: .18;
+      pointer-events: none;
+      animation: giftFloat 5s ease-in-out infinite;
+    }
+
+    .gift-one { left: 7%; bottom: 12%; }
+    .gift-two { right: 7%; top: 15%; animation-delay: 1.5s; }
+
+    @keyframes giftFloat {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-16px) rotate(5deg); }
+    }
+
+    .result-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      padding: 20px;
+      background: rgba(1,16,12,.82);
+      backdrop-filter: blur(9px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-overlay.show {
+      display: flex;
+      animation: fadeIn .3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .result-box {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 38px 28px 30px;
+      border-radius: 25px;
+      border: 1px solid rgba(245,204,117,.65);
+      background: linear-gradient(145deg,#16523b,#082c23);
+      box-shadow: 0 25px 80px rgba(0,0,0,.5);
+      animation: popIn .55s cubic-bezier(.2,.8,.2,1.2);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.75) translateY(25px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .result-box .result-icon { font-size: 58px; margin-bottom: 12px; }
+
+    .result-box h2 {
+      font-family: "Mountains of Christmas", Georgia, serif;
+      color: var(--gold);
+      font-size: 37px;
+      margin: 0 0 12px;
+    }
+
+    .result-box p {
+      color: #d9e8dc;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+
+    .secret-name {
+      display: block;
+      margin: 22px 0;
+      padding: 17px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(245,204,117,.45);
+      color: #ffe6a3;
+      font-size: 25px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      animation: nameGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes nameGlow {
+      from { box-shadow: 0 0 5px rgba(245,204,117,.05); }
+      to { box-shadow: 0 0 22px rgba(245,204,117,.2); }
+    }
+
+    .keep-secret { color: #f3d995 !important; font-weight: 700; }
+
+    .close-btn {
+      border: 1px solid rgba(245,204,117,.6);
+      border-radius: 11px;
+      background: transparent;
+      color: var(--cream);
+      padding: 12px 25px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    .close-btn:hover {
+      background: var(--gold);
+      color: #30200d;
+      transform: translateY(-2px);
+    }
+
+    .error-message {
+      color: #ffd0d0 !important;
+      background: rgba(200,50,62,.18);
+      border: 1px solid rgba(255,150,150,.35);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 17px 0 !important;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width:480px) {
+      body { padding: 20px 13px; }
+      .card { padding: 30px 21px 25px; border-radius: 22px; }
+      .santa { font-size: 57px; }
+      .gift-decoration { font-size: 37px; }
+      .gift-one { left: 2%; bottom: 4%; }
+      .gift-two { right: 2%; top: 5%; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="snow"></canvas>
+
+  <div class="gift-decoration gift-one">🎁</div>
+  <div class="gift-decoration gift-two">🎄</div>
+
+  <main class="page">
+    <div class="top-decoration">
+      <span>✦</span><span>❄</span><span>✦</span>
+    </div>
+
+    <section class="card">
+      <div class="card-content">
+
+        <div class="brand">A little Christmas magic</div>
+        <div class="santa">🎅</div>
+
+        <h1>Secret Santa</h1>
+
+        <p class="subtitle">
+          The season of giving, surprises and spreading joy is here!
+          Enter your details to discover who you're gifting this Christmas.
+        </p>
+
+        <div class="divider"></div>
+
+        <form class="form" id="santaForm">
+
+          <div class="field">
+            <label for="employeeName">Your full name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="employeeName"
+                placeholder="Enter your full name"
+                autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="employeeEmail">Company email address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="employeeEmail"
+                placeholder="you@company.com"
+                autocomplete="email" required>
+            </div>
+          </div>
+
+          <button type="submit" class="reveal-btn" id="submitButton">
+            <span class="button-icon">🎁</span>
+            Reveal My Secret Santa
+          </button>
+
+          <div class="loading" id="loading">
+            <span class="spinner"></span>
+            Checking the North Pole list...
+          </div>
+
+        </form>
+
+        <div class="footer">
+          Made with <span class="heart">♥</span> and Christmas magic<br>
+          Keep the surprise alive. Don't reveal your Secret Santa!
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="result-overlay" id="result">
+    <div class="result-box" id="resultBox">
+
+      <div class="result-icon" id="resultIcon">🎉</div>
+      <h2 id="resultHeading">Surprise!</h2>
+
+      <p id="resultMessage">
+        Your Secret Santa assignment is...
+      </p>
+
+      <div class="secret-name" id="secretName"></div>
+
+      <p class="keep-secret" id="secretNote">
+        Keep it a secret! 🤫
+      </p>
+
+      <button type="button" class="close-btn" id="closeResult">
+        Close
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+
+    // ========================================
+    // GOOGLE APPS SCRIPT WEB APP CONFIGURATION
+    // ========================================
+
+    const API_URL =
+      "https://script.google.com/macros/s/AKfycbwU48KW6Jd-czIwVZTl7qYJ9_rs0r9m_PMW2ND5fceN-CSsz1SVrFIpWWx5gkgc2VTd/exec";
+
+
+    // ========================================
+    // DOM ELEMENTS
+    // ========================================
+
+    const form = document.getElementById("santaForm");
+    const submitButton = document.getElementById("submitButton");
+    const loading = document.getElementById("loading");
+    const result = document.getElementById("result");
+
+
+    // ========================================
+    // FORM SUBMISSION
+    // ========================================
+
+    form.addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const employeeName = document
+        .getElementById("employeeName")
+        .value.trim();
+
+      const employeeEmail = document
+        .getElementById("employeeEmail")
+        .value.trim()
+        .toLowerCase();
+
+      if (!employeeName || !employeeEmail) {
+        showError("Please enter both your name and company email.");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.innerHTML =
+        '<span class="spinner"></span> Checking...';
+
+      loading.style.display = "block";
+
+
+      // Use Apps Script's native client-server connection.
+      // This is reliable for an HTML page hosted by Apps Script.
+
+      // text/plain avoids a CORS preflight, which Apps Script doesn't handle.
+      fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "lookupSecretSanta",
+          employeeName: employeeName,
+          employeeEmail: employeeEmail
+        })
+      })
+
+        .then(function(res) {
+          if (!res.ok) throw new Error("Server error (" + res.status + ")");
+          return res.json();
+        })
+
+        .then(function(response) {
+
+          resetButton();
+
+          if (response && response.success) {
+
+            showSuccess(
+              response.name,
+              response.alreadySubmitted
+            );
+
+          } else {
+
+            showError(
+              response && response.message
+                ? response.message
+                : "We couldn't find your assignment. Please check your details."
+            );
+
+          }
+
+        })
+
+        .catch(function(error) {
+
+          resetButton();
+
+          showError(
+            error && error.message
+              ? error.message
+              : "Something went wrong. Please try again."
+          );
+
+        });
+
+    });
+
+
+    // ========================================
+    // RESET BUTTON
+    // ========================================
+
+    function resetButton() {
+
+      submitButton.disabled = false;
+
+      submitButton.innerHTML =
+        '<span class="button-icon">🎁</span> Reveal My Secret Santa';
+
+      loading.style.display = "none";
+
+    }
+
+
+    // ========================================
+    // SUCCESS POPUP
+    // ========================================
+
+    function showSuccess(name, alreadySubmitted) {
+
+      const secretName = document.getElementById("secretName");
+
+      secretName.classList.remove("error-message");
+
+      document.getElementById("resultIcon").textContent = "🎉";
+
+      document.getElementById("resultHeading").textContent =
+        alreadySubmitted ? "Welcome Back!" : "Surprise!";
+
+      document.getElementById("resultMessage").textContent =
+        alreadySubmitted
+          ? "Here is your Secret Santa assignment again..."
+          : "Your Secret Santa assignment is...";
+
+      secretName.textContent = name;
+      secretName.style.display = "block";
+
+      document.getElementById("secretNote").textContent =
+        "Keep it a secret! 🤫";
+
+      document.getElementById("secretNote").style.display = "block";
+
+      result.classList.add("show");
+
+      if (!alreadySubmitted) {
+        launchConfetti();
+      }
+
+    }
+
+
+    // ========================================
+    // ERROR POPUP
+    // ========================================
+
+    function showError(message) {
+
+      const secretName = document.getElementById("secretName");
+
+      secretName.textContent = message;
+      secretName.classList.add("error-message");
+      secretName.style.display = "block";
+
+      document.getElementById("resultIcon").textContent = "🎄";
+
+      document.getElementById("resultHeading").textContent =
+        "Oops! Something went wrong";
+
+      document.getElementById("resultMessage").textContent =
+        "We couldn't reveal your Secret Santa.";
+
+      document.getElementById("secretNote").style.display = "none";
+
+      result.classList.add("show");
+
+    }
+
+
+    // ========================================
+    // CLOSE POPUP
+    // ========================================
+
+    function closePopup() {
+
+      result.classList.remove("show");
+
+      document
+        .getElementById("secretName")
+        .classList.remove("error-message");
+
+    }
+
+    document.getElementById("closeResult")
+      .addEventListener("click", closePopup);
+
+    result.addEventListener("click", function(event) {
+      if (event.target === result) closePopup();
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closePopup();
+    });
+
+
+    // ========================================
+    // SNOWFALL ANIMATION
+    // ========================================
+
+    (function createSnowfall() {
+
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      let width;
+      let height;
+      let flakes = [];
+
+      function resize() {
+
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        flakes = Array.from(
+          { length: Math.min(100, Math.floor(width / 9)) },
+          () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2.5 + .7,
+            speed: Math.random() * 1.1 + .35,
+            drift: Math.random() * .7 - .35,
+            opacity: Math.random() * .55 + .25
+          })
+        );
+
+      }
+
+      function draw() {
+
+        ctx.clearRect(0, 0, width, height);
+
+        flakes.forEach(flake => {
+
+          ctx.beginPath();
+
+          ctx.arc(
+            flake.x, flake.y, flake.radius, 0, Math.PI * 2
+          );
+
+          ctx.fillStyle =
+            `rgba(255,255,255,${flake.opacity})`;
+
+          ctx.fill();
+
+          if (!reduceMotion) {
+
+            flake.y += flake.speed;
+            flake.x += flake.drift;
+
+            if (flake.y > height + 5) {
+              flake.y = -5;
+              flake.x = Math.random() * width;
+            }
+
+            if (flake.x > width + 5) flake.x = -5;
+            if (flake.x < -5) flake.x = width + 5;
+
+          }
+
+        });
+
+        if (!reduceMotion) requestAnimationFrame(draw);
+
+      }
+
+      resize();
+      draw();
+
+      window.addEventListener("resize", resize);
+
+    })();
+
+
+    // ========================================
+    // CONFETTI ANIMATION
+    // ========================================
+
+    function launchConfetti() {
+
+      const colors = [
+        "#f5cc75", "#ffffff", "#d83b4a", "#4dbb83"
+      ];
+
+      for (let i = 0; i < 45; i++) {
+
+        const piece = document.createElement("span");
+
+        piece.textContent = Math.random() > .5 ? "✦" : "•";
+
+        piece.style.position = "fixed";
+        piece.style.zIndex = "30";
+        piece.style.left = "50%";
+        piece.style.top = "45%";
+        piece.style.pointerEvents = "none";
+
+        piece.style.color = colors[
+          Math.floor(Math.random() * colors.length)
+        ];
+
+        piece.style.fontSize = (Math.random() * 13 + 8) + "px";
+
+        document.body.appendChild(piece);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 230 + 60;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        const animation = piece.animate(
+          [
+            {
+              transform: "translate(-50%, -50%) scale(1)",
+              opacity: 1
+            },
+            {
+              transform:
+                `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(.2)`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: 1000 + Math.random() * 700,
+            easing: "cubic-bezier(.15,.7,.3,1)"
+          }
+        );
+
+        animation.onfinish = () => piece.remove();
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
+ 
