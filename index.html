@@ -12,10 +12,9 @@
 
   <style>
     :root {
-      --green: #092d24;
-      --green-light: #124b39;
-      --red: #c8323e;
-      --gold: #f5cc75;
+      --christmas-red: #b71c1c;
+      --christmas-green: #165b33;
+      --christmas-gold: #d4a843;
       --cream: #fffaf0;
     }
 
@@ -24,17 +23,13 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "DM Sans", sans-serif;
-      color: var(--cream);
-      background:
-        radial-gradient(ellipse at 50% 0%, #246044 0%, transparent 48%),
-        linear-gradient(145deg, #061d19, #0b382b 55%, #061e1a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px 16px;
-      overflow-x: hidden;
-      position: relative;
+      background: linear-gradient(
+        135deg,
+        #8b0000,
+        #c62828,
+        #5c1010
+      );
+      font-family: Arial, sans-serif;
     }
     .company-logo {
       margin-top: 20px;
@@ -121,7 +116,7 @@
     .card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, rgba(19,69,51,.97), rgba(7,39,32,.98));
+      background: #fffaf0;
       border: 1px solid rgba(245,204,117,.42);
       border-radius: 27px;
       padding: 37px 34px 30px;
